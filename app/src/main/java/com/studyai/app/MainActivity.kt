@@ -37,14 +37,14 @@ import com.studyai.app.data.StudentSummary
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private val AppBg = Color(0xFF090B0E)
-private val Panel = Color(0xFF141920)
-private val PanelRaised = Color(0xFF1D252D)
-private val MainText = Color(0xFFF4F6F8)
-private val SecondaryText = Color(0xFF9BA7B3)
-private val Lime = Color(0xFFD7F477)
-private val Blue = Color(0xFF8CB9FF)
-private val Border = Color(0xFF2A3540)
+private val AppBg = Color(0xFF0B0B0B)
+private val Panel = Color(0xFF181818)
+private val PanelRaised = Color(0xFF242424)
+private val MainText = Color(0xFFF6F6F6)
+private val SecondaryText = Color(0xFFA5A5A5)
+private val Lime = Color(0xFFE5E5E5)
+private val Blue = Color(0xFFB4B4B4)
+private val Border = Color(0xFF333333)
 
 private enum class AppPage(val label: String) {
     HOME("الرئيسية"), TUTOR("مدرس AI"), QUIZ("اختبارات"), FOCUS("تركيز"), PROFILE("حسابي")
@@ -64,13 +64,13 @@ private fun StudyAiTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = darkColorScheme(
             primary = Lime,
-            onPrimary = Color(0xFF11150A),
+            onPrimary = Color(0xFF131313),
             secondary = Blue,
             background = AppBg,
             onBackground = MainText,
             surface = Panel,
             onSurface = MainText,
-            error = Color(0xFFFF8C8C)
+            error = Color(0xFFA4A4A4)
         ),
         content = content
     )
@@ -130,7 +130,7 @@ private fun StudyAiRoot() {
                 snackbarHost = { SnackbarHost(snackbarHostState) },
                 bottomBar = {
                     NavigationBar(
-                        containerColor = Color(0xFF10151A),
+                        containerColor = Color(0xFF141414),
                         tonalElevation = 0.dp
                     ) {
                         AppPage.entries.forEach { destination ->
@@ -151,7 +151,7 @@ private fun StudyAiRoot() {
                                     selectedTextColor = Lime,
                                     unselectedIconColor = SecondaryText,
                                     unselectedTextColor = SecondaryText,
-                                    indicatorColor = Color(0xFF28331B)
+                                    indicatorColor = Color(0xFF2F2F2F)
                                 )
                             )
                         }
@@ -234,7 +234,7 @@ private fun AuthScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Box(
-                Modifier.size(74.dp).background(Color(0xFF26321A), RoundedCornerShape(24.dp)),
+                Modifier.size(74.dp).background(Color(0xFF2E2E2E), RoundedCornerShape(24.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Lime, modifier = Modifier.size(37.dp))
@@ -313,9 +313,9 @@ private fun AuthScreen(
                         modifier = Modifier.fillMaxWidth().height(52.dp),
                         enabled = !loading,
                         shape = RoundedCornerShape(15.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Color(0xFF13170D))
+                        colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Color(0xFF151515))
                     ) {
-                        if (loading) CircularProgressIndicator(modifier = Modifier.size(20.dp), color = Color(0xFF13170D), strokeWidth = 2.dp)
+                        if (loading) CircularProgressIndicator(modifier = Modifier.size(20.dp), color = Color(0xFF151515), strokeWidth = 2.dp)
                         else Text(if (register) "إنشاء الحساب" else "دخول", fontWeight = FontWeight.Bold)
                     }
                     if (!register) {
@@ -426,21 +426,21 @@ private fun HomeScreen(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(26.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF20291A))
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF262626))
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Surface(color = Color(0xFF344522), shape = RoundedCornerShape(40.dp)) {
+                Surface(color = Color(0xFF3F3F3F), shape = RoundedCornerShape(40.dp)) {
                     Text("خطوة بخطوة", color = Lime, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 }
                 Spacer(Modifier.weight(1f))
                 Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Lime)
             }
             Text("مستقبلك بيتبني من مذاكرتك النهارده.", color = MainText, fontSize = 22.sp, fontWeight = FontWeight.Bold, lineHeight = 30.sp)
-            Text("اسأل مدرسك الذكي، اختبر فهمك، وخصص وقت للتركيز.", color = Color(0xFFC1CCB5), fontSize = 12.sp, lineHeight = 19.sp)
+            Text("اسأل مدرسك الذكي، اختبر فهمك، وخصص وقت للتركيز.", color = Color(0xFFC8C8C8), fontSize = 12.sp, lineHeight = 19.sp)
             Button(
                 onClick = { onNavigate(AppPage.TUTOR) },
-                colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Color(0xFF151A0C)),
+                colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Color(0xFF181818)),
                 shape = RoundedCornerShape(13.dp)
             ) {
                 Text("ابدأ جلسة مذاكرة", fontWeight = FontWeight.Bold)
@@ -662,8 +662,8 @@ private fun QuizScreen(onFinish: (String, Int, Int) -> Unit) {
                     val isCorrect = optionIndex == current.correctIndex
                     val isSelected = selected == optionIndex
                     val background = when {
-                        selected != -1 && isCorrect -> Color(0xFF26391E)
-                        selected == optionIndex && !isCorrect -> Color(0xFF3B2428)
+                        selected != -1 && isCorrect -> Color(0xFF333333)
+                        selected == optionIndex && !isCorrect -> Color(0xFF292929)
                         else -> PanelRaised
                     }
                     Row(
@@ -678,7 +678,7 @@ private fun QuizScreen(onFinish: (String, Int, Int) -> Unit) {
                     }
                 }
                 if (selected != -1) {
-                    Text(if (selected == current.correctIndex) "إجابة صحيحة! ممتاز." else "مش مشكلة، راجع الإجابة الصحيحة.", color = if (selected == current.correctIndex) Lime else Color(0xFFFFAAAA), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(if (selected == current.correctIndex) "إجابة صحيحة! ممتاز." else "مش مشكلة، راجع الإجابة الصحيحة.", color = if (selected == current.correctIndex) Lime else Color(0xFFBCBCBC), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     Text(current.explanation, color = SecondaryText, fontSize = 12.sp, lineHeight = 19.sp)
                 }
                 Button(
@@ -728,7 +728,7 @@ private fun FocusScreen(onSessionComplete: (Int) -> Unit) {
     PageHeading("DEEP FOCUS", "وقت التركيز", "جلسة منظمة تساعدك تركز في مهمة واحدة وتاخد استراحة بعدها.")
     Card(shape = RoundedCornerShape(26.dp), colors = CardDefaults.cardColors(containerColor = Panel)) {
         Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Box(Modifier.size(118.dp).background(Color(0xFF26321A), CircleShape), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(118.dp).background(Color(0xFF2E2E2E), CircleShape), contentAlignment = Alignment.Center) {
                 Icon(Icons.Filled.Timer, contentDescription = null, tint = Lime, modifier = Modifier.size(54.dp))
             }
             Text(String.format("%02d:%02d", remaining / 60, remaining % 60), color = MainText, fontSize = 42.sp, fontWeight = FontWeight.Bold)
@@ -790,7 +790,7 @@ private fun ProfileScreen(
             Text("تسجيل الدخول أو إنشاء حساب")
         }
     } else if (user != null) {
-        OutlinedButton(onClick = onSignOut, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFFFA0A0))) {
+        OutlinedButton(onClick = onSignOut, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFB4B4B4))) {
             Icon(Icons.Filled.Logout, contentDescription = null)
             Spacer(Modifier.width(8.dp))
             Text("تسجيل الخروج")
