@@ -33,7 +33,8 @@ import com.google.firebase.auth.FirebaseUser
 import com.studyai.app.data.AiTutorRepository
 import com.studyai.app.data.AuthRepository
 import com.studyai.app.data.StudentRepository
-import com.studyai.app.data.StudentSummary\nimport com.studyai.app.focus.AppLimitsScreen
+import com.studyai.app.data.StudentSummary
+import com.studyai.app.focus.AppLimitsScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -139,7 +140,8 @@ private fun StudyAiRoot() {
                                 AppPage.TUTOR -> Icons.Filled.AutoAwesome
                                 AppPage.QUIZ -> Icons.Filled.Quiz
                                 AppPage.FOCUS -> Icons.Filled.Timer
-                                AppPage.PROFILE -> Icons.Filled.Person\n                                AppPage.APP_LIMITS -> Icons.Filled.Apps
+                                AppPage.PROFILE -> Icons.Filled.Person
+                                AppPage.APP_LIMITS -> Icons.Filled.Apps
                             }
                             NavigationBarItem(
                                 selected = page == destination,
@@ -190,7 +192,8 @@ private fun StudyAiRoot() {
                                 scope.launch { snackbarHostState.showSnackbar("انتهت الجلسة! تم تسجيل وقت المذاكرة.") }
                             }
                         )
-                        AppPage.APP_LIMITS -> AppLimitsScreen()\n                        AppPage.PROFILE -> ProfileScreen(
+                        AppPage.APP_LIMITS -> AppLimitsScreen()
+                        AppPage.PROFILE -> ProfileScreen(
                             user = user,
                             guestMode = guestMode,
                             onSignOut = {
@@ -755,7 +758,10 @@ private fun FocusScreen(onManageLimits: () -> Unit, onSessionComplete: (Int) -> 
             }
         }
     }
-    Button(onClick = onManageLimits, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = AppBg)) {\n        Icon(Icons.Filled.Apps, contentDescription = null); Spacer(Modifier.width(8.dp)); Text("إدارة وقت التطبيقات")\n    }\n    FeatureTile(Icons.Filled.SelfImprovement, "استراحة قصيرة", "بعد الجلسة، خذ استراحة بعيدًا عن الشاشة.", "نصيحة") {}
+    Button(onClick = onManageLimits, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = AppBg)) {
+        Icon(Icons.Filled.Apps, contentDescription = null); Spacer(Modifier.width(8.dp)); Text("إدارة وقت التطبيقات")
+    }
+    FeatureTile(Icons.Filled.SelfImprovement, "استراحة قصيرة", "بعد الجلسة، خذ استراحة بعيدًا عن الشاشة.", "نصيحة") {}
     Text("المؤقت يعمل داخل التطبيق فقط. لا يراقب التطبيقات الأخرى ولا يمنعها.", color = SecondaryText, fontSize = 10.sp, lineHeight = 16.sp)
 }
 
