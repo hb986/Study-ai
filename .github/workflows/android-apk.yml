@@ -22,14 +22,14 @@ jobs:
           gradle-version: "8.11.1"
       - name: Restore Firebase config
         env:
-          FIREBASE_CONFIG_JSON_BASE64: ${{ secrets.FIREBASE_CONFIG_JSON_BASE64 }}
+          FIREBASE_CONFIG_JSON: ${{ secrets.FIREBASE_CONFIG_JSON }}
         run: |
-          if [ -z "$FIREBASE_CONFIG_JSON_BASE64" ]; then
-            echo "Missing FIREBASE_CONFIG_JSON_BASE64 repository secret"
+          if [ -z "$FIREBASE_CONFIG_JSON" ]; then
+            echo "Missing FIREBASE_CONFIG_JSON repository secret"
             exit 1
           fi
           mkdir -p app
-          echo "$FIREBASE_CONFIG_JSON_BASE64" | base64 --decode > app/google-services.json
+          printf '%s' "$FIREBASE_CONFIG_JSON" > app/google-services.json
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
       - name: Upload APK
