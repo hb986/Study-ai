@@ -128,13 +128,13 @@ class AppBlockAccessibilityService : AccessibilityService() {
             PixelFormat.TRANSLUCENT
         )
         try {
-            windowManager.addView(panel, params)
+            (getSystemService(WINDOW_SERVICE) as WindowManager).addView(panel, params)
             lockView = panel
         } catch (_: Exception) { lockView = null }
     }
 
     private fun removeLock() {
-        lockView?.let { try { windowManager.removeView(it) } catch (_: Exception) {} }
+        lockView?.let { try { (getSystemService(WINDOW_SERVICE) as WindowManager).removeView(it) } catch (_: Exception) {} }
         lockView = null
         lockedPackage = null
     }
