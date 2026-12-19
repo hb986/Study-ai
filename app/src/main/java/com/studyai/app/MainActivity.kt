@@ -222,6 +222,7 @@ private fun AuthScreen(
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
     var loading by rememberSaveable { mutableStateOf(false) }
     var message by rememberSaveable { mutableStateOf<String?>(null) }
+    var messageSuccess by rememberSaveable { mutableStateOf(false) }
 
     Box(
         Modifier.fillMaxSize().background(AppBg).imePadding(),
@@ -289,11 +290,12 @@ private fun AuthScreen(
                         colors = authFieldColors()
                     )
                     if (message != null) {
-                        Text(message.orEmpty(), color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
+                        Text(message.orEmpty(), color = if (messageSuccess) Lime else MaterialTheme.colorScheme.error, fontSize = 12.sp)
                     }
                     Button(
                         onClick = {
                             message = null
+                            messageSuccess = false
                             when {
                                 register && name.trim().length < 2 -> message = "اكتب اسمك بشكل صحيح."
                                 !email.contains("@") -> message = "اكتب بريدًا إلكترونيًا صحيحًا."
@@ -303,6 +305,7 @@ private fun AuthScreen(
                                     onSubmit(register, name, email, password) { error ->
                                         loading = false
                                         message = error
+                                        messageSuccess = false
                                     }
                                 }
                             }
@@ -318,12 +321,17 @@ private fun AuthScreen(
                     if (!register) {
                         TextButton(
                             onClick = {
-                                if (!email.contains("@")) message = "اكتب بريدك الإلكتروني الأول."
-                                else {
+                                if (!email.contains("@")) {
+                                    message = "اكتب بريدك الإلكتروني الأول."
+                                    messageSuccess = false
+                                } else {
                                     loading = true
+                                    message = null
+                                    messageSuccess = false
                                     onReset(email) { error ->
                                         loading = false
                                         message = error ?: "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك."
+                                        messageSuccess = error == null
                                     }
                                 }
                             },
@@ -333,7 +341,7 @@ private fun AuthScreen(
                     HorizontalDivider(color = Border)
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                         Text(if (register) "عندك حساب بالفعل؟" else "لسه معندكش حساب؟", color = SecondaryText, fontSize = 12.sp)
-                        TextButton(onClick = { register = !register; message = null }) {
+                        TextButton(onClick = { register = !register; message = null; messageSuccess = false }) {
                             Text(if (register) "سجّل دخولك" else "أنشئ حساب", color = Lime, fontWeight = FontWeight.Bold)
                         }
                     }
@@ -514,12 +522,16 @@ private fun TutorScreen(
     val scope = rememberCoroutineScope()
 
     PageHeading("YOUR AI STUDY PARTNER", "مدرسك الذكي", "اسأل عن درس أو مفهوم، وخد شرحًا منظمًا باللغة العربية.")
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf("إعدادي", "الثانوي").forEach { level ->
-            FilterChip(selected = grade == level, onClick = { grade = level }, label = { Text(level) })
+    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("إعدادي", "الثانوي").forEach { level ->
+                FilterChip(selected = grade == level, onClick = { grade = level }, label = { Text(level) })
+            }
         }
-        listOf("عام", "رياضيات", "علوم").forEach { item ->
-            FilterChip(selected = subject == item, onClick = { subject = item }, label = { Text(item) })
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("عام", "رياضيات", "علوم").forEach { item ->
+                FilterChip(selected = subject == item, onClick = { subject = item }, label = { Text(item) })
+            }
         }
     }
     Card(shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = Panel)) {
