@@ -33,7 +33,7 @@ import com.google.firebase.auth.FirebaseUser
 import com.studyai.app.data.AiTutorRepository
 import com.studyai.app.data.AuthRepository
 import com.studyai.app.data.StudentRepository
-import com.studyai.app.data.StudentSummary
+import com.studyai.app.data.StudentSummary\nimport com.studyai.app.focus.AppLimitsScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -47,7 +47,7 @@ private val Blue = Color(0xFFB4B4B4)
 private val Border = Color(0xFF333333)
 
 private enum class AppPage(val label: String) {
-    HOME("الرئيسية"), TUTOR("مدرس AI"), QUIZ("اختبارات"), FOCUS("تركيز"), PROFILE("حسابي")
+    HOME("الرئيسية"), TUTOR("مدرس AI"), QUIZ("اختبارات"), FOCUS("تركيز"), PROFILE("حسابي"), APP_LIMITS("حدود التطبيقات")
 }
 
 class MainActivity : ComponentActivity() {
@@ -139,7 +139,7 @@ private fun StudyAiRoot() {
                                 AppPage.TUTOR -> Icons.Filled.AutoAwesome
                                 AppPage.QUIZ -> Icons.Filled.Quiz
                                 AppPage.FOCUS -> Icons.Filled.Timer
-                                AppPage.PROFILE -> Icons.Filled.Person
+                                AppPage.PROFILE -> Icons.Filled.Person\n                                AppPage.APP_LIMITS -> Icons.Filled.Apps
                             }
                             NavigationBarItem(
                                 selected = page == destination,
@@ -190,7 +190,7 @@ private fun StudyAiRoot() {
                                 scope.launch { snackbarHostState.showSnackbar("انتهت الجلسة! تم تسجيل وقت المذاكرة.") }
                             }
                         )
-                        AppPage.PROFILE -> ProfileScreen(
+                        AppPage.APP_LIMITS -> AppLimitsScreen()\n                        AppPage.PROFILE -> ProfileScreen(
                             user = user,
                             guestMode = guestMode,
                             onSignOut = {
@@ -705,7 +705,7 @@ private fun QuizScreen(onFinish: (String, Int, Int) -> Unit) {
 }
 
 @Composable
-private fun FocusScreen(onSessionComplete: (Int) -> Unit) {
+private fun FocusScreen(onManageLimits: () -> Unit, onSessionComplete: (Int) -> Unit) {
     var remaining by rememberSaveable { mutableIntStateOf(25 * 60) }
     var running by rememberSaveable { mutableStateOf(false) }
     var saved by rememberSaveable { mutableStateOf(false) }
@@ -755,7 +755,7 @@ private fun FocusScreen(onSessionComplete: (Int) -> Unit) {
             }
         }
     }
-    FeatureTile(Icons.Filled.SelfImprovement, "استراحة قصيرة", "بعد الجلسة، خذ استراحة بعيدًا عن الشاشة.", "نصيحة") {}
+    Button(onClick = onManageLimits, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = AppBg)) {\n        Icon(Icons.Filled.Apps, contentDescription = null); Spacer(Modifier.width(8.dp)); Text("إدارة وقت التطبيقات")\n    }\n    FeatureTile(Icons.Filled.SelfImprovement, "استراحة قصيرة", "بعد الجلسة، خذ استراحة بعيدًا عن الشاشة.", "نصيحة") {}
     Text("المؤقت يعمل داخل التطبيق فقط. لا يراقب التطبيقات الأخرى ولا يمنعها.", color = SecondaryText, fontSize = 10.sp, lineHeight = 16.sp)
 }
 
