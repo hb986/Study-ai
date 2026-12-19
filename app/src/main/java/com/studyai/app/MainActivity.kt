@@ -187,6 +187,7 @@ private fun StudyAiRoot() {
                             }
                         )
                         AppPage.FOCUS -> FocusScreen(
+                            onManageLimits = { page = AppPage.APP_LIMITS },
                             onSessionComplete = { minutes ->
                                 user?.uid?.let { studentRepository.saveStudySession(it, minutes.toLong()) }
                                 scope.launch { snackbarHostState.showSnackbar("انتهت الجلسة! تم تسجيل وقت المذاكرة.") }
