@@ -1,9 +1,11 @@
 package com.tasklock.app
 
+import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.Process
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -311,7 +313,8 @@ private fun SettingsScreen(modifier: Modifier, context: Context) {
         Text("الإعدادات", color = White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         CardBox {
             Text("إدارة التطبيقات", color = White, fontWeight = FontWeight.Bold)
-            Text("يمكن منح إذن إحصاءات الاستخدام من إعدادات Android. لا يقوم هذا الإصدار بحظر التطبيقات تلقائيًا.", color = Muted, fontSize = 12.sp)
+            Text("حالة إذن إحصاءات الاستخدام: ${if (hasUsageAccess(context)) "مُفعّل" else "غير مُفعّل"}", color = if (hasUsageAccess(context)) White else Muted, fontSize = 12.sp)
+            Text("الإذن يسمح بقراءة إحصاءات الاستخدام فقط. هذا الإصدار لا يمنع فتح التطبيقات ولا يقفل الهاتف.", color = Muted, fontSize = 12.sp)
             Button(
                 onClick = {
                     try { context.startActivity(Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS)) } catch (_: Exception) {}
@@ -434,4 +437,18 @@ private fun encodeTasks(tasks: List<TaskItem>): String {
         })
     }
     return array.toString()
+}
+
+
+private fun hasUsageAccess(context: Context): Boolean {
+    return try {
+        val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
+        appOps.checkOpNoThrow(
+            AppOpsManager.OPSTR_GET_USAGE_STATS,
+            Process.myUid(),
+            context.packageName
+        ) == AppOpsManager.MODE_ALLOWED
+    } catch (_: Exception) {
+        false
+    }
 }
